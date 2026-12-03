@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lounge on Social — Loyalty System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Lounge on Social</h1>
+        <p>Acoustic Café &amp; Lounge — Aston Palembang Hotel &amp; Conference Center</p>
+      </div>
+      <div class="pin-box">
+        <label for="staffPin">PIN Staf</label>
+        <input type="password" id="staffPin" placeholder="****" />
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Cari Member (Nomor HP / WA)</h2>
+      <div class="row">
+        <input type="text" id="searchPhone" placeholder="Contoh: 081234567890" />
+        <button id="btnSearch">Cari</button>
+      </div>
+      <div id="memberResult" class="result-box hidden"></div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-tx">Catat Transaksi</button>
+      <button class="tab-btn" data-tab="tab-redeem">Redeem Reward</button>
+      <button class="tab-btn" data-tab="tab-reg">Registrasi Member</button>
+    </div>
+
+    <!-- Tab 1: Catat Transaksi -->
+    <section id="tab-tx" class="card tab-panel active">
+      <h2>Catat Transaksi Member</h2>
+      <form id="formTx" class="grid-form">
+        <input type="text" id="txPhone" placeholder="Nomor HP / WA Member" required />
+        <input type="text" id="txReceipt" placeholder="Nomor Bill / Receipt" required />
+        <input type="number" id="txAmount" placeholder="Nilai Transaksi (Rp)" min="1" required />
+        <input type="text" id="txStaff" placeholder="Nama Staf / Kasir" required />
+        <button type="submit" class="full-span">Simpan Transaksi</button>
+      </form>
+    </section>
+
+    <!-- Tab 2: Redeem Reward -->
+    <section id="tab-redeem" class="card tab-panel">
+      <h2>Redeem Saldo / Free Beverage</h2>
+      <form id="formRedeem" class="grid-form">
+        <input type="text" id="rdMemberId" placeholder="Member ID (contoh: LOS-0001)" required />
+        <select id="rdType" required>
+          <option value="Bill Discount">Bill Discount (Potong Tagihan)</option>
+          <option value="Beverage Redemption">Beverage Redemption (Tukar Minuman pakai Saldo)</option>
+          <option value="Free Selected Beverage">Free Selected Beverage (10 Visits)</option>
+        </select>
+        <input type="text" id="rdReceipt" placeholder="Nomor Bill / Ref" />
+        <input type="number" id="rdAmount" placeholder="Saldo Reward Dipakai (Rp)" min="0" />
+        <input type="text" id="rdBeverage" placeholder="Nama Beverage (jika tukar minuman/free)" />
+        <input type="text" id="rdStaff" placeholder="Nama Staf / Kasir" required />
+        <button type="submit" class="full-span">Proses Redemption</button>
+      </form>
+    </section>
+
+    <!-- Tab 3: Registrasi Member -->
+    <section id="tab-reg" class="card tab-panel">
+      <h2>Registrasi Member Baru</h2>
+      <form id="formReg" class="grid-form">
+        <input type="text" id="regName" placeholder="Nama Lengkap" required />
+        <input type="text" id="regPhone" placeholder="Nomor HP / WhatsApp Aktif" required />
+        <input type="date" id="regBirthday" />
+        <input type="text" id="regStaff" placeholder="Nama Staf yang Mendaftarkan" required />
+        <button type="submit" class="full-span">Daftarkan Member</button>
+      </form>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
